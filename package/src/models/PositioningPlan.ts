@@ -36,6 +36,12 @@ export interface PositioningPlan {
      * @type {number}
      * @memberof PositioningPlan
      */
+    translation_z?: number | null;
+    /**
+     * 
+     * @type {number}
+     * @memberof PositioningPlan
+     */
     rotate_z?: number | null;
     /**
      * 
@@ -63,6 +69,7 @@ export function PositioningPlanFromJSONTyped(json: any, ignoreDiscriminator: boo
         
         'translation_x': !exists(json, 'translation_x') ? undefined : json['translation_x'],
         'translation_y': !exists(json, 'translation_y') ? undefined : json['translation_y'],
+        'translation_z': !exists(json, 'translation_z') ? undefined : json['translation_z'],
         'rotate_z': !exists(json, 'rotate_z') ? undefined : json['rotate_z'],
         'scale': !exists(json, 'scale') ? undefined : json['scale'],
         'opacity': !exists(json, 'opacity') ? undefined : json['opacity'],
@@ -80,6 +87,7 @@ export function PositioningPlanToJSON(value?: PositioningPlan | null): any {
         
         'translation_x': value.translation_x,
         'translation_y': value.translation_y,
+        'translation_z': value.translation_z,
         'rotate_z': value.rotate_z,
         'scale': value.scale,
         'opacity': value.opacity,

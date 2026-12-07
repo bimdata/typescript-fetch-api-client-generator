@@ -20,12 +20,6 @@ import { exists, mapValues } from '../runtime';
  */
 export interface PatchedEditFolderRequest {
     /**
-     * Name of the folder
-     * @type {string}
-     * @memberof PatchedEditFolderRequest
-     */
-    name?: string;
-    /**
      * 
      * @type {number}
      * @memberof PatchedEditFolderRequest
@@ -41,6 +35,12 @@ export interface PatchedEditFolderRequest {
      * @memberof PatchedEditFolderRequest
      */
     default_permission?: PatchedEditFolderRequestDefaultPermissionEnum;
+    /**
+     * Name of the folder
+     * @type {string}
+     * @memberof PatchedEditFolderRequest
+     */
+    name?: string;
     /**
      * 
      * @type {boolean}
@@ -69,9 +69,9 @@ export function PatchedEditFolderRequestFromJSONTyped(json: any, ignoreDiscrimin
     }
     return {
         
-        'name': !exists(json, 'name') ? undefined : json['name'],
         'parent_id': !exists(json, 'parent_id') ? undefined : json['parent_id'],
         'default_permission': !exists(json, 'default_permission') ? undefined : json['default_permission'],
+        'name': !exists(json, 'name') ? undefined : json['name'],
         'propagate': !exists(json, 'propagate') ? undefined : json['propagate'],
     };
 }
@@ -85,9 +85,9 @@ export function PatchedEditFolderRequestToJSON(value?: PatchedEditFolderRequest 
     }
     return {
         
-        'name': value.name,
         'parent_id': value.parent_id,
         'default_permission': value.default_permission,
+        'name': value.name,
         'propagate': value.propagate,
     };
 }

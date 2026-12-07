@@ -26,11 +26,11 @@ export interface PatchedDocumentTextRequest {
      */
     text?: string | null;
     /**
-     * * `english` - english
-     * * `french` - french
      * * `italian` - italian
-     * * `spanish` - spanish
+     * * `french` - french
      * * `german` - german
+     * * `english` - english
+     * * `spanish` - spanish
      * @type {string}
      * @memberof PatchedDocumentTextRequest
      */
@@ -42,11 +42,11 @@ export interface PatchedDocumentTextRequest {
 * @enum {string}
 */
 export enum PatchedDocumentTextRequestLanguageEnum {
-    English = 'english',
-    French = 'french',
     Italian = 'italian',
-    Spanish = 'spanish',
+    French = 'french',
     German = 'german',
+    English = 'english',
+    Spanish = 'spanish',
     Null = 'null'
 }
 

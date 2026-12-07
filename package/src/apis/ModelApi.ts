@@ -367,13 +367,6 @@ export interface BulkFullUpdateElementsRequest {
     type?: string;
 }
 
-export interface BulkFullUpdateModelPropertyRequest {
-    cloud_pk: number;
-    model_pk: number;
-    project_pk: number;
-    PropertyRequest: Array<PropertyRequest>;
-}
-
 export interface BulkRemoveClassificationsOfElementRequest {
     cloud_pk: number;
     element_uuid: string;
@@ -2366,71 +2359,6 @@ export class ModelApi extends runtime.BaseAPI {
     }
 
     /**
-     *  Bulk update. Similar to update, but the body should be a list of objects to patch or put The response will be a list (in the same order) of updated objects or of errors if any If at least one update succeeded, the status code will be 200. If every update failed, the status code we\'ll be 400 with the list of errors   Required scopes: ifc:write, model:write
-     * Update some fields of many properties of a model
-     */
-    async bulkFullUpdateModelPropertyRaw(requestParameters: BulkFullUpdateModelPropertyRequest, initOverrides?: RequestInit): Promise<runtime.ApiResponse<Array<Property>>> {
-        if (requestParameters.cloud_pk === null || requestParameters.cloud_pk === undefined) {
-            throw new runtime.RequiredError('cloud_pk','Required parameter requestParameters.cloud_pk was null or undefined when calling bulkFullUpdateModelProperty.');
-        }
-
-        if (requestParameters.model_pk === null || requestParameters.model_pk === undefined) {
-            throw new runtime.RequiredError('model_pk','Required parameter requestParameters.model_pk was null or undefined when calling bulkFullUpdateModelProperty.');
-        }
-
-        if (requestParameters.project_pk === null || requestParameters.project_pk === undefined) {
-            throw new runtime.RequiredError('project_pk','Required parameter requestParameters.project_pk was null or undefined when calling bulkFullUpdateModelProperty.');
-        }
-
-        if (requestParameters.PropertyRequest === null || requestParameters.PropertyRequest === undefined) {
-            throw new runtime.RequiredError('PropertyRequest','Required parameter requestParameters.PropertyRequest was null or undefined when calling bulkFullUpdateModelProperty.');
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["Authorization"] = this.configuration.apiKey("Authorization"); // ApiKey authentication
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("BIMData_Connect", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("BIMData_Connect", []);
-        }
-
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["Authorization"] = this.configuration.apiKey("Authorization"); // Bearer authentication
-        }
-
-        const response = await this.request({
-            path: `/cloud/{cloud_pk}/project/{project_pk}/model/{model_pk}/property/bulk_update`.replace(`{${"cloud_pk"}}`, encodeURIComponent(String(requestParameters.cloud_pk))).replace(`{${"model_pk"}}`, encodeURIComponent(String(requestParameters.model_pk))).replace(`{${"project_pk"}}`, encodeURIComponent(String(requestParameters.project_pk))),
-            method: 'PATCH',
-            headers: headerParameters,
-            query: queryParameters,
-            body: requestParameters.PropertyRequest.map(PropertyRequestToJSON),
-        }, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(PropertyFromJSON));
-    }
-
-    /**
-     *  Bulk update. Similar to update, but the body should be a list of objects to patch or put The response will be a list (in the same order) of updated objects or of errors if any If at least one update succeeded, the status code will be 200. If every update failed, the status code we\'ll be 400 with the list of errors   Required scopes: ifc:write, model:write
-     * Update some fields of many properties of a model
-     */
-    async bulkFullUpdateModelProperty(cloud_pk: number, model_pk: number, project_pk: number, PropertyRequest: Array<PropertyRequest>, initOverrides?: RequestInit): Promise<Array<Property>> {
-        const response = await this.bulkFullUpdateModelPropertyRaw({ cloud_pk: cloud_pk, model_pk: model_pk, project_pk: project_pk, PropertyRequest: PropertyRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
      *  Bulk delete. You must send a list of ids in the body. These ids (or relations with these ids in case of many-to-many relation deletion) will be deleted   Required scopes: ifc:write, model:write
      * Remove many classifications from an element
      */
@@ -2716,8 +2644,8 @@ export class ModelApi extends runtime.BaseAPI {
     }
 
     /**
-     *  Bulk update. Similar to update, but the body should be a list of objects to patch or put The response will be a list (in the same order) of updated objects or of errors if any If at least one update succeeded, the status code will be 200. If every update failed, the status code we\'ll be 400 with the list of errors 
-     * Update all fields of many properties of a model
+     *  Bulk update. Similar to update, but the body should be a list of objects to patch or put The response will be a list (in the same order) of updated objects or of errors if any If at least one update succeeded, the status code will be 200. If every update failed, the status code we\'ll be 400 with the list of errors   Required scopes: ifc:write, model:write
+     * Update some fields of many properties of a model
      */
     async bulkUpdateModelPropertyRaw(requestParameters: BulkUpdateModelPropertyRequest, initOverrides?: RequestInit): Promise<runtime.ApiResponse<Array<Property>>> {
         if (requestParameters.cloud_pk === null || requestParameters.cloud_pk === undefined) {
@@ -2762,7 +2690,7 @@ export class ModelApi extends runtime.BaseAPI {
 
         const response = await this.request({
             path: `/cloud/{cloud_pk}/project/{project_pk}/model/{model_pk}/property/bulk_update`.replace(`{${"cloud_pk"}}`, encodeURIComponent(String(requestParameters.cloud_pk))).replace(`{${"model_pk"}}`, encodeURIComponent(String(requestParameters.model_pk))).replace(`{${"project_pk"}}`, encodeURIComponent(String(requestParameters.project_pk))),
-            method: 'PUT',
+            method: 'PATCH',
             headers: headerParameters,
             query: queryParameters,
             body: requestParameters.PropertyRequest.map(PropertyRequestToJSON),
@@ -2772,8 +2700,8 @@ export class ModelApi extends runtime.BaseAPI {
     }
 
     /**
-     *  Bulk update. Similar to update, but the body should be a list of objects to patch or put The response will be a list (in the same order) of updated objects or of errors if any If at least one update succeeded, the status code will be 200. If every update failed, the status code we\'ll be 400 with the list of errors 
-     * Update all fields of many properties of a model
+     *  Bulk update. Similar to update, but the body should be a list of objects to patch or put The response will be a list (in the same order) of updated objects or of errors if any If at least one update succeeded, the status code will be 200. If every update failed, the status code we\'ll be 400 with the list of errors   Required scopes: ifc:write, model:write
+     * Update some fields of many properties of a model
      */
     async bulkUpdateModelProperty(cloud_pk: number, model_pk: number, project_pk: number, PropertyRequest: Array<PropertyRequest>, initOverrides?: RequestInit): Promise<Array<Property>> {
         const response = await this.bulkUpdateModelPropertyRaw({ cloud_pk: cloud_pk, model_pk: model_pk, project_pk: project_pk, PropertyRequest: PropertyRequest }, initOverrides);

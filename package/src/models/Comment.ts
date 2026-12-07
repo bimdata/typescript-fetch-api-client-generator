@@ -24,13 +24,31 @@ export interface Comment {
      * @type {string}
      * @memberof Comment
      */
-    readonly topic_guid: string;
+    reply_to_comment_guid?: string | null;
     /**
      * 
      * @type {string}
      * @memberof Comment
      */
     modified_author?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof Comment
+     */
+    comment?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof Comment
+     */
+    viewpoint_guid?: string | null;
+    /**
+     * 
+     * @type {Date}
+     * @memberof Comment
+     */
+    readonly modified_date: Date;
     /**
      * 
      * @type {Date}
@@ -42,31 +60,13 @@ export interface Comment {
      * @type {string}
      * @memberof Comment
      */
-    reply_to_comment_guid?: string | null;
+    readonly topic_guid: string;
     /**
      * 
      * @type {string}
      * @memberof Comment
      */
     author?: string | null;
-    /**
-     * 
-     * @type {Date}
-     * @memberof Comment
-     */
-    readonly modified_date: Date;
-    /**
-     * 
-     * @type {string}
-     * @memberof Comment
-     */
-    viewpoint_guid?: string | null;
-    /**
-     * 
-     * @type {string}
-     * @memberof Comment
-     */
-    comment?: string;
     /**
      * 
      * @type {string}
@@ -85,14 +85,14 @@ export function CommentFromJSONTyped(json: any, ignoreDiscriminator: boolean): C
     }
     return {
         
-        'topic_guid': json['topic_guid'],
-        'modified_author': !exists(json, 'modified_author') ? undefined : json['modified_author'],
-        'date': !exists(json, 'date') ? undefined : (new Date(json['date'])),
         'reply_to_comment_guid': !exists(json, 'reply_to_comment_guid') ? undefined : json['reply_to_comment_guid'],
-        'author': !exists(json, 'author') ? undefined : json['author'],
-        'modified_date': (new Date(json['modified_date'])),
-        'viewpoint_guid': !exists(json, 'viewpoint_guid') ? undefined : json['viewpoint_guid'],
+        'modified_author': !exists(json, 'modified_author') ? undefined : json['modified_author'],
         'comment': !exists(json, 'comment') ? undefined : json['comment'],
+        'viewpoint_guid': !exists(json, 'viewpoint_guid') ? undefined : json['viewpoint_guid'],
+        'modified_date': (new Date(json['modified_date'])),
+        'date': !exists(json, 'date') ? undefined : (new Date(json['date'])),
+        'topic_guid': json['topic_guid'],
+        'author': !exists(json, 'author') ? undefined : json['author'],
         'guid': !exists(json, 'guid') ? undefined : json['guid'],
     };
 }
@@ -106,12 +106,12 @@ export function CommentToJSON(value?: Comment | null): any {
     }
     return {
         
-        'modified_author': value.modified_author,
-        'date': value.date === undefined ? undefined : (value.date.toISOString()),
         'reply_to_comment_guid': value.reply_to_comment_guid,
-        'author': value.author,
-        'viewpoint_guid': value.viewpoint_guid,
+        'modified_author': value.modified_author,
         'comment': value.comment,
+        'viewpoint_guid': value.viewpoint_guid,
+        'date': value.date === undefined ? undefined : (value.date.toISOString()),
+        'author': value.author,
         'guid': value.guid,
     };
 }
