@@ -32,11 +32,11 @@ export interface DocumentText {
      */
     text?: string | null;
     /**
-     * * `italian` - italian
+     * * `spanish` - spanish
+     * * `english` - english
      * * `french` - french
      * * `german` - german
-     * * `english` - english
-     * * `spanish` - spanish
+     * * `italian` - italian
      * @type {string}
      * @memberof DocumentText
      */
@@ -48,11 +48,11 @@ export interface DocumentText {
 * @enum {string}
 */
 export enum DocumentTextLanguageEnum {
-    Italian = 'italian',
+    Spanish = 'spanish',
+    English = 'english',
     French = 'french',
     German = 'german',
-    English = 'english',
-    Spanish = 'spanish',
+    Italian = 'italian',
     Null = 'null'
 }
 

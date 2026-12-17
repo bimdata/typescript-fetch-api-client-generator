@@ -39,11 +39,33 @@ import {
  */
 export interface EditFolder {
     /**
-     * Value is "Folder". It is usefull to parse the tree and discriminate folders and files
+     * 
+     * @type {number}
+     * @memberof EditFolder
+     */
+    readonly id: number;
+    /**
+     * Name of the folder
      * @type {string}
      * @memberof EditFolder
      */
-    readonly nature: string;
+    name: string;
+    /**
+     * Permission for a Folder
+     * 
+     * * `1` - denied
+     * * `50` - read_only
+     * * `100` - read_write
+     * @type {number}
+     * @memberof EditFolder
+     */
+    default_permission?: EditFolderDefaultPermissionEnum;
+    /**
+     * DEPRECATED: Use 'nature' instead. Value is "Folder". It is usefull to parse the tree and discriminate folders and files
+     * @type {string}
+     * @memberof EditFolder
+     */
+    readonly type: string;
     /**
      * 
      * @type {number}
@@ -57,45 +79,23 @@ export interface EditFolder {
      */
     readonly updated_at: Date;
     /**
-     * 
-     * @type {number}
-     * @memberof EditFolder
-     */
-    readonly id: number;
-    /**
-     * Aggregate of group user permissions and folder default permission
-     * @type {number}
-     * @memberof EditFolder
-     */
-    readonly user_permission: EditFolderUserPermissionEnum;
-    /**
      * Creation date
      * @type {Date}
      * @memberof EditFolder
      */
     readonly created_at: Date;
     /**
-     * Permission for a Folder
+     * Value is "Folder". It is usefull to parse the tree and discriminate folders and files
+     * @type {string}
+     * @memberof EditFolder
+     */
+    readonly nature: string;
+    /**
      * 
-     * * `1` - denied
-     * * `50` - read_only
-     * * `100` - read_write
-     * @type {number}
+     * @type {ShortUser}
      * @memberof EditFolder
      */
-    default_permission?: EditFolderDefaultPermissionEnum;
-    /**
-     * Name of the folder
-     * @type {string}
-     * @memberof EditFolder
-     */
-    name: string;
-    /**
-     * DEPRECATED: Use 'nature' instead. Value is "Folder". It is usefull to parse the tree and discriminate folders and files
-     * @type {string}
-     * @memberof EditFolder
-     */
-    readonly type: string;
+    readonly created_by: ShortUser | null;
     /**
      * List of group permissions
      * @type {Array<GroupFolderRead>}
@@ -103,11 +103,11 @@ export interface EditFolder {
      */
     readonly groups_permissions: Array<GroupFolderRead>;
     /**
-     * 
-     * @type {ShortUser}
+     * Aggregate of group user permissions and folder default permission
+     * @type {number}
      * @memberof EditFolder
      */
-    readonly created_by: ShortUser | null;
+    readonly user_permission: EditFolderUserPermissionEnum;
     /**
      * Return document with naming conflict. This is only set when you move a folder
      * @type {Array<LightDocument>}
@@ -120,7 +120,7 @@ export interface EditFolder {
 * @export
 * @enum {string}
 */
-export enum EditFolderUserPermissionEnum {
+export enum EditFolderDefaultPermissionEnum {
     NUMBER_1 = 1,
     NUMBER_50 = 50,
     NUMBER_100 = 100
@@ -128,7 +128,7 @@ export enum EditFolderUserPermissionEnum {
 * @export
 * @enum {string}
 */
-export enum EditFolderDefaultPermissionEnum {
+export enum EditFolderUserPermissionEnum {
     NUMBER_1 = 1,
     NUMBER_50 = 50,
     NUMBER_100 = 100
@@ -144,17 +144,17 @@ export function EditFolderFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     }
     return {
         
-        'nature': json['nature'],
+        'id': json['id'],
+        'name': json['name'],
+        'default_permission': !exists(json, 'default_permission') ? undefined : json['default_permission'],
+        'type': json['type'],
         'parent_id': !exists(json, 'parent_id') ? undefined : json['parent_id'],
         'updated_at': (new Date(json['updated_at'])),
-        'id': json['id'],
-        'user_permission': json['user_permission'],
         'created_at': (new Date(json['created_at'])),
-        'default_permission': !exists(json, 'default_permission') ? undefined : json['default_permission'],
-        'name': json['name'],
-        'type': json['type'],
-        'groups_permissions': ((json['groups_permissions'] as Array<any>).map(GroupFolderReadFromJSON)),
+        'nature': json['nature'],
         'created_by': ShortUserFromJSON(json['created_by']),
+        'groups_permissions': ((json['groups_permissions'] as Array<any>).map(GroupFolderReadFromJSON)),
+        'user_permission': json['user_permission'],
         'conflicting_documents': ((json['conflicting_documents'] as Array<any>).map(LightDocumentFromJSON)),
     };
 }
@@ -168,9 +168,9 @@ export function EditFolderToJSON(value?: EditFolder | null): any {
     }
     return {
         
-        'parent_id': value.parent_id,
-        'default_permission': value.default_permission,
         'name': value.name,
+        'default_permission': value.default_permission,
+        'parent_id': value.parent_id,
     };
 }
 

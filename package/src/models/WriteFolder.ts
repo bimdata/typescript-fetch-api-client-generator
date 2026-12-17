@@ -33,11 +33,33 @@ import {
  */
 export interface WriteFolder {
     /**
-     * Value is "Folder". It is usefull to parse the tree and discriminate folders and files
+     * 
+     * @type {number}
+     * @memberof WriteFolder
+     */
+    readonly id: number;
+    /**
+     * Name of the folder
      * @type {string}
      * @memberof WriteFolder
      */
-    readonly nature: string;
+    name: string;
+    /**
+     * Permission for a Folder
+     * 
+     * * `1` - denied
+     * * `50` - read_only
+     * * `100` - read_write
+     * @type {number}
+     * @memberof WriteFolder
+     */
+    default_permission?: WriteFolderDefaultPermissionEnum;
+    /**
+     * DEPRECATED: Use 'nature' instead. Value is "Folder". It is usefull to parse the tree and discriminate folders and files
+     * @type {string}
+     * @memberof WriteFolder
+     */
+    readonly type: string;
     /**
      * 
      * @type {number}
@@ -51,45 +73,23 @@ export interface WriteFolder {
      */
     readonly updated_at: Date;
     /**
-     * 
-     * @type {number}
-     * @memberof WriteFolder
-     */
-    readonly id: number;
-    /**
-     * Aggregate of group user permissions and folder default permission
-     * @type {number}
-     * @memberof WriteFolder
-     */
-    readonly user_permission: WriteFolderUserPermissionEnum;
-    /**
      * Creation date
      * @type {Date}
      * @memberof WriteFolder
      */
     readonly created_at: Date;
     /**
-     * Permission for a Folder
+     * Value is "Folder". It is usefull to parse the tree and discriminate folders and files
+     * @type {string}
+     * @memberof WriteFolder
+     */
+    readonly nature: string;
+    /**
      * 
-     * * `1` - denied
-     * * `50` - read_only
-     * * `100` - read_write
-     * @type {number}
+     * @type {ShortUser}
      * @memberof WriteFolder
      */
-    default_permission?: WriteFolderDefaultPermissionEnum;
-    /**
-     * Name of the folder
-     * @type {string}
-     * @memberof WriteFolder
-     */
-    name: string;
-    /**
-     * DEPRECATED: Use 'nature' instead. Value is "Folder". It is usefull to parse the tree and discriminate folders and files
-     * @type {string}
-     * @memberof WriteFolder
-     */
-    readonly type: string;
+    readonly created_by: ShortUser | null;
     /**
      * List of group permissions
      * @type {Array<GroupFolderRead>}
@@ -97,11 +97,11 @@ export interface WriteFolder {
      */
     readonly groups_permissions: Array<GroupFolderRead>;
     /**
-     * 
-     * @type {ShortUser}
+     * Aggregate of group user permissions and folder default permission
+     * @type {number}
      * @memberof WriteFolder
      */
-    readonly created_by: ShortUser | null;
+    readonly user_permission: WriteFolderUserPermissionEnum;
     /**
      * 
      * @type {Array<WriteFolder>}
@@ -114,7 +114,7 @@ export interface WriteFolder {
 * @export
 * @enum {string}
 */
-export enum WriteFolderUserPermissionEnum {
+export enum WriteFolderDefaultPermissionEnum {
     NUMBER_1 = 1,
     NUMBER_50 = 50,
     NUMBER_100 = 100
@@ -122,7 +122,7 @@ export enum WriteFolderUserPermissionEnum {
 * @export
 * @enum {string}
 */
-export enum WriteFolderDefaultPermissionEnum {
+export enum WriteFolderUserPermissionEnum {
     NUMBER_1 = 1,
     NUMBER_50 = 50,
     NUMBER_100 = 100
@@ -138,17 +138,17 @@ export function WriteFolderFromJSONTyped(json: any, ignoreDiscriminator: boolean
     }
     return {
         
-        'nature': json['nature'],
+        'id': json['id'],
+        'name': json['name'],
+        'default_permission': !exists(json, 'default_permission') ? undefined : json['default_permission'],
+        'type': json['type'],
         'parent_id': !exists(json, 'parent_id') ? undefined : json['parent_id'],
         'updated_at': (new Date(json['updated_at'])),
-        'id': json['id'],
-        'user_permission': json['user_permission'],
         'created_at': (new Date(json['created_at'])),
-        'default_permission': !exists(json, 'default_permission') ? undefined : json['default_permission'],
-        'name': json['name'],
-        'type': json['type'],
-        'groups_permissions': ((json['groups_permissions'] as Array<any>).map(GroupFolderReadFromJSON)),
+        'nature': json['nature'],
         'created_by': ShortUserFromJSON(json['created_by']),
+        'groups_permissions': ((json['groups_permissions'] as Array<any>).map(GroupFolderReadFromJSON)),
+        'user_permission': json['user_permission'],
         'children': !exists(json, 'children') ? undefined : (json['children'] === null ? null : (json['children'] as Array<any>).map(WriteFolderFromJSON)),
     };
 }
@@ -162,9 +162,9 @@ export function WriteFolderToJSON(value?: WriteFolder | null): any {
     }
     return {
         
-        'parent_id': value.parent_id,
-        'default_permission': value.default_permission,
         'name': value.name,
+        'default_permission': value.default_permission,
+        'parent_id': value.parent_id,
         'children': value.children === undefined ? undefined : (value.children === null ? null : (value.children as Array<any>).map(WriteFolderToJSON)),
     };
 }

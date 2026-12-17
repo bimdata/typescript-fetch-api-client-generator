@@ -31,6 +31,12 @@ export interface ModelInModelPosition {
      * @memberof ModelInModelPosition
      */
     readonly position: Array<number>;
+    /**
+     * Must be an array [x,y,z] of the direction of the positioned model in reference model coordinates
+     * @type {Array<number>}
+     * @memberof ModelInModelPosition
+     */
+    readonly direction: Array<number> | null;
 }
 
 export function ModelInModelPositionFromJSON(json: any): ModelInModelPosition {
@@ -45,6 +51,7 @@ export function ModelInModelPositionFromJSONTyped(json: any, ignoreDiscriminator
         
         'parent_model': json['parent_model'],
         'position': json['position'],
+        'direction': json['direction'],
     };
 }
 

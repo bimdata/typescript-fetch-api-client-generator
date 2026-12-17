@@ -25,6 +25,12 @@ export interface PatchedModelOnModelPositionRequest {
      * @memberof PatchedModelOnModelPositionRequest
      */
     position?: Array<number>;
+    /**
+     * Must be an array [x,y,z] of the direction of the positioned model in reference model coordinates
+     * @type {Array<number>}
+     * @memberof PatchedModelOnModelPositionRequest
+     */
+    direction?: Array<number> | null;
 }
 
 export function PatchedModelOnModelPositionRequestFromJSON(json: any): PatchedModelOnModelPositionRequest {
@@ -38,6 +44,7 @@ export function PatchedModelOnModelPositionRequestFromJSONTyped(json: any, ignor
     return {
         
         'position': !exists(json, 'position') ? undefined : json['position'],
+        'direction': !exists(json, 'direction') ? undefined : json['direction'],
     };
 }
 
@@ -51,6 +58,7 @@ export function PatchedModelOnModelPositionRequestToJSON(value?: PatchedModelOnM
     return {
         
         'position': value.position,
+        'direction': value.direction,
     };
 }
 

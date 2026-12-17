@@ -1891,7 +1891,7 @@ export class CollaborationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Create a DMS structure of folders  Required scopes: org:manage
+     * Create a DMS structure of folders  Required scopes: document:write
      * Create a complete DMS tree
      */
     async createDMSTreeRaw(requestParameters: CreateDMSTreeRequest, initOverrides?: RequestInit): Promise<runtime.ApiResponse<Folder>> {
@@ -1943,7 +1943,7 @@ export class CollaborationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Create a DMS structure of folders  Required scopes: org:manage
+     * Create a DMS structure of folders  Required scopes: document:write
      * Create a complete DMS tree
      */
     async createDMSTree(cloud_pk: number, id: number, WriteFolderRequest: Array<WriteFolderRequest>, initOverrides?: RequestInit): Promise<Folder> {
@@ -2002,7 +2002,7 @@ export class CollaborationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Create a document. If the document is one of {\'GLTF\', \'POINT_CLOUD\', \'IFC\', \'PHOTOSPHERE\', \'DXF\', \'OBJ\', \'DWG\'}, a model will be created and attached to this document  Required scopes: document:write
+     * Create a document. If the document is one of {\'DWG\', \'PHOTOSPHERE\', \'GLTF\', \'OBJ\', \'POINT_CLOUD\', \'DXF\', \'IFC\'}, a model will be created and attached to this document  Required scopes: document:write
      * Create a document
      */
     async createDocumentRaw(requestParameters: CreateDocumentRequest, initOverrides?: RequestInit): Promise<runtime.ApiResponse<Document>> {
@@ -2099,7 +2099,7 @@ export class CollaborationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Create a document. If the document is one of {\'GLTF\', \'POINT_CLOUD\', \'IFC\', \'PHOTOSPHERE\', \'DXF\', \'OBJ\', \'DWG\'}, a model will be created and attached to this document  Required scopes: document:write
+     * Create a document. If the document is one of {\'DWG\', \'PHOTOSPHERE\', \'GLTF\', \'OBJ\', \'POINT_CLOUD\', \'DXF\', \'IFC\'}, a model will be created and attached to this document  Required scopes: document:write
      * Create a document
      */
     async createDocument(cloud_pk: number, project_pk: number, name: string, parent_id?: number | null, file_name?: string, description?: string | null, model_source?: CreateDocumentModelSourceEnum, ifc_source?: CreateDocumentIfcSourceEnum, successor_of?: number, process_hint?: CreateDocumentProcessHintEnum, initOverrides?: RequestInit): Promise<Document> {
@@ -3060,7 +3060,7 @@ export class CollaborationApi extends runtime.BaseAPI {
     }
 
     /**
-     * All files and subfolders will be deleted too. If folder is a project\'s root folder, only children are deleted  Required scopes: document:write
+     * All files and subfolders will be deleted too. If folder is a project\'s root folder, only children are deleted. Users must have a write permission on every subfolder  Required scopes: document:write
      * Delete a folder
      */
     async deleteFolderRaw(requestParameters: DeleteFolderRequest, initOverrides?: RequestInit): Promise<runtime.ApiResponse<void>> {
@@ -3109,7 +3109,7 @@ export class CollaborationApi extends runtime.BaseAPI {
     }
 
     /**
-     * All files and subfolders will be deleted too. If folder is a project\'s root folder, only children are deleted  Required scopes: document:write
+     * All files and subfolders will be deleted too. If folder is a project\'s root folder, only children are deleted. Users must have a write permission on every subfolder  Required scopes: document:write
      * Delete a folder
      */
     async deleteFolder(cloud_pk: number, id: number, project_pk: number, initOverrides?: RequestInit): Promise<void> {
@@ -5809,7 +5809,7 @@ export class CollaborationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve the complete DMS tree (all folders and all documents in the project)
+     * Retrieve the complete DMS tree (all folders and all documents in the project)  Required scopes: document:read
      * Retrieve the complete DMS tree
      */
     async getProjectDMSTreeRaw(requestParameters: GetProjectDMSTreeRequest, initOverrides?: RequestInit): Promise<runtime.ApiResponse<Folder>> {
@@ -5858,7 +5858,7 @@ export class CollaborationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve the complete DMS tree (all folders and all documents in the project)
+     * Retrieve the complete DMS tree (all folders and all documents in the project)  Required scopes: document:read
      * Retrieve the complete DMS tree
      */
     async getProjectDMSTree(cloud_pk: number, id: number, without_urls?: GetProjectDMSTreeWithoutUrlsEnum, initOverrides?: RequestInit): Promise<Folder> {
@@ -5867,7 +5867,7 @@ export class CollaborationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve folder tree of the project
+     * Retrieve folder tree of the project  Required scopes: document:read
      * Retrieve folder tree of the project
      */
     async getProjectFolderTreeRaw(requestParameters: GetProjectFolderTreeRequest, initOverrides?: RequestInit): Promise<runtime.ApiResponse<Array<FolderTree>>> {
@@ -5912,7 +5912,7 @@ export class CollaborationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve folder tree of the project
+     * Retrieve folder tree of the project  Required scopes: document:read
      * Retrieve folder tree of the project
      */
     async getProjectFolderTree(cloud_pk: number, id: number, initOverrides?: RequestInit): Promise<Array<FolderTree>> {
@@ -6029,7 +6029,7 @@ export class CollaborationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve the complete DMS tree (all folders and all documents in the project). DEPRECATED: renamed to getProjectDMSTree
+     * Retrieve the complete DMS tree (all folders and all documents in the project). DEPRECATED: renamed to getProjectDMSTree  Required scopes: document:read
      * Retrieve the complete DMS tree
      */
     async getProjectTreeRaw(requestParameters: GetProjectTreeRequest, initOverrides?: RequestInit): Promise<runtime.ApiResponse<Folder>> {
@@ -6074,7 +6074,7 @@ export class CollaborationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve the complete DMS tree (all folders and all documents in the project). DEPRECATED: renamed to getProjectDMSTree
+     * Retrieve the complete DMS tree (all folders and all documents in the project). DEPRECATED: renamed to getProjectDMSTree  Required scopes: document:read
      * Retrieve the complete DMS tree
      */
     async getProjectTree(cloud_pk: number, id: number, initOverrides?: RequestInit): Promise<Folder> {
@@ -7193,7 +7193,7 @@ export class CollaborationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Leave the project. Only authenticated users (no app) can call this route.  Required scopes: org:manage
+     * Leave the project. Only authenticated users (no app) can call this route.  Required scopes: user:write
      * Leave the project
      */
     async leaveProjectRaw(requestParameters: LeaveProjectRequest, initOverrides?: RequestInit): Promise<runtime.ApiResponse<void>> {
@@ -7238,7 +7238,7 @@ export class CollaborationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Leave the project. Only authenticated users (no app) can call this route.  Required scopes: org:manage
+     * Leave the project. Only authenticated users (no app) can call this route.  Required scopes: user:write
      * Leave the project
      */
     async leaveProject(cloud_pk: number, id: number, initOverrides?: RequestInit): Promise<void> {

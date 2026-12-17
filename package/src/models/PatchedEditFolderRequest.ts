@@ -20,11 +20,11 @@ import { exists, mapValues } from '../runtime';
  */
 export interface PatchedEditFolderRequest {
     /**
-     * 
-     * @type {number}
+     * Name of the folder
+     * @type {string}
      * @memberof PatchedEditFolderRequest
      */
-    parent_id?: number | null;
+    name?: string;
     /**
      * Permission for a Folder
      * 
@@ -36,11 +36,11 @@ export interface PatchedEditFolderRequest {
      */
     default_permission?: PatchedEditFolderRequestDefaultPermissionEnum;
     /**
-     * Name of the folder
-     * @type {string}
+     * 
+     * @type {number}
      * @memberof PatchedEditFolderRequest
      */
-    name?: string;
+    parent_id?: number | null;
     /**
      * 
      * @type {boolean}
@@ -69,9 +69,9 @@ export function PatchedEditFolderRequestFromJSONTyped(json: any, ignoreDiscrimin
     }
     return {
         
-        'parent_id': !exists(json, 'parent_id') ? undefined : json['parent_id'],
-        'default_permission': !exists(json, 'default_permission') ? undefined : json['default_permission'],
         'name': !exists(json, 'name') ? undefined : json['name'],
+        'default_permission': !exists(json, 'default_permission') ? undefined : json['default_permission'],
+        'parent_id': !exists(json, 'parent_id') ? undefined : json['parent_id'],
         'propagate': !exists(json, 'propagate') ? undefined : json['propagate'],
     };
 }
@@ -85,9 +85,9 @@ export function PatchedEditFolderRequestToJSON(value?: PatchedEditFolderRequest 
     }
     return {
         
-        'parent_id': value.parent_id,
-        'default_permission': value.default_permission,
         'name': value.name,
+        'default_permission': value.default_permission,
+        'parent_id': value.parent_id,
         'propagate': value.propagate,
     };
 }

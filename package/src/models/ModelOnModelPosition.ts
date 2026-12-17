@@ -31,6 +31,12 @@ export interface ModelOnModelPosition {
      * @memberof ModelOnModelPosition
      */
     position: Array<number>;
+    /**
+     * Must be an array [x,y,z] of the direction of the positioned model in reference model coordinates
+     * @type {Array<number>}
+     * @memberof ModelOnModelPosition
+     */
+    direction?: Array<number> | null;
 }
 
 export function ModelOnModelPositionFromJSON(json: any): ModelOnModelPosition {
@@ -45,6 +51,7 @@ export function ModelOnModelPositionFromJSONTyped(json: any, ignoreDiscriminator
         
         'positioned_model': json['positioned_model'],
         'position': json['position'],
+        'direction': !exists(json, 'direction') ? undefined : json['direction'],
     };
 }
 
@@ -58,6 +65,7 @@ export function ModelOnModelPositionToJSON(value?: ModelOnModelPosition | null):
     return {
         
         'position': value.position,
+        'direction': value.direction,
     };
 }
 

@@ -31,6 +31,12 @@ export interface ModelOnModelPositionCreationRequest {
      * @memberof ModelOnModelPositionCreationRequest
      */
     position: Array<number>;
+    /**
+     * Must be an array [x,y,z] of the direction of the positioned model in reference model coordinates
+     * @type {Array<number>}
+     * @memberof ModelOnModelPositionCreationRequest
+     */
+    direction?: Array<number> | null;
 }
 
 export function ModelOnModelPositionCreationRequestFromJSON(json: any): ModelOnModelPositionCreationRequest {
@@ -45,6 +51,7 @@ export function ModelOnModelPositionCreationRequestFromJSONTyped(json: any, igno
         
         'positioned_model': json['positioned_model'],
         'position': json['position'],
+        'direction': !exists(json, 'direction') ? undefined : json['direction'],
     };
 }
 
@@ -59,6 +66,7 @@ export function ModelOnModelPositionCreationRequestToJSON(value?: ModelOnModelPo
         
         'positioned_model': value.positioned_model,
         'position': value.position,
+        'direction': value.direction,
     };
 }
 
